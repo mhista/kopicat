@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "KopiCat",
+  "version": "0.1.0",
+  "description": "Clone any page in one click — copy, summarize, rewrite, snapshot, or save as PDF.",
+
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "KopiCat"
+  },
+
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "clipboardWrite"
+  ],
+
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content_script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["*.js", "*.css", "*.wasm"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
